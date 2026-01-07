@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Enhance the invoice report to show ALL fields and styling when rendered in HTML (portal view) -->
+        <template id="report_invoice_document_portal_enhanced" inherit_id="account.report_invoice_document">
+            
+            <!-- Remove responsive hiding for Unit Price column header - always show in portal -->
+            <xpath expr="//th[@name='th_priceunit']" position="attributes">
+                <attribute name="t-attf-class">text-end</attribute>
+            </xpath>
+            
+            <!-- Remove responsive hiding for Discount column header - always show in portal -->
+            <xpath expr="//th[@name='th_discount']" position="attributes">
+                <attribute name="t-attf-class">text-end</attribute>
+            </xpath>
+            
+            <!-- Remove responsive hiding for Taxes column header - always show in portal -->
+            <xpath expr="//th[@name='th_taxes']" position="attributes">
+                <attribute name="t-attf-class">text-end</attribute>
+            </xpath>
+            
+            <!-- Remove responsive hiding for Unit Price cells - always show in portal -->
+            <xpath expr="//td[@name='td_price_unit']" position="attributes">
+                <attribute name="t-attf-class">text-end</attribute>
+            </xpath>
+            
+            <!-- Remove responsive hiding for Discount cells - always show in portal -->
+            <xpath expr="//td[@name='td_discount']" position="attributes">
+                <attribute name="t-attf-class">text-end</attribute>
+            </xpath>
+            
+            <!-- Remove responsive hiding for Taxes cells - always show in portal -->
+            <xpath expr="//td[@name='td_taxes']" position="attributes">
+                <attribute name="t-attf-class">text-end text-nowrap</attribute>
+            </xpath>
+            
+            <!-- Make sure the totals section displays properly in HTML mode -->
+            <xpath expr="//div[@id='right-elements']" position="attributes">
+                <attribute name="t-attf-class">col-12 col-md-5 ms-5 d-inline-block float-end</attribute>
+            </xpath>
+
+            <!-- Replace the default address block with our Custom Header & Address Layout -->
+            <!-- This effectively suppresses the external_layout address (since we don't set 'address' variable) -->
+            <!-- and renders our own layout with Logo (Left), Tagline (Right), and Address (Right) -->
+            <xpath expr="//div[hasclass('row')]" position="replace">
+                <div class="row mb-4">
+                    <!-- Header: Logo & Company Address (Left) -->
+                    <div class="col-6">
+                        <div class="d-flex align-items-start">
+                            <!-- Logo -->
+                            <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" style="max-height: 100px; max-width: 100%; margin-right: 20px;" alt="Logo"/>
+                            
+                            <!-- Company Address (Next to logo) -->
+                            <div style="font-size: 0.9em;">
+                                <strong t-field="o.company_id.name" style="font-size: 1.1em; display: block;"/>
+                                <!-- Only show address, no phone/email/website -->
+                                <div t-field="o.company_id.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": true}'/>
+                                <div t-if="o.company_id.vat">
+                                    <t t-esc="o.company_id.country_id.vat_label or &apos;Tax ID&apos;"/>: <span t-field="o.company_id.vat"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Header: Tagline (Right) -->
+                    <div class="col-6 text-end">
+                        <div t-if="o.company_id.report_header" class="h5 text-muted" t-field="o.company_id.report_header"/>
+                    </div>
+                </div>
+
+                <hr style="border-top: 2px solid black; margin-bottom: 20px;"/>
+
+                <!-- Address Block (Right aligned) -->
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <!-- Shipping Address if different -->
+                        <t t-if="o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)">
+                            <strong>Shipping Address:</strong>
+                            <div t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        </t>
+                    </div>
+                    <!-- Invoice Address: Left aligned text in the right column -->
+                    <div class="col-6">
+                        <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <div t-if="o.partner_id.vat">
+                            <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label"/>
+                            <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                        </div>
+                        <div t-if="o.partner_id.l10n_it_codice_fiscale">
+                            <strong>Codice Fiscale:</strong><br/><t t-esc="o.partner_id.l10n_it_codice_fiscale"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            
+        </template>
+    </data>
+</odoo>

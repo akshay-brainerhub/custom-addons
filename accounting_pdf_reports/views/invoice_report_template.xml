@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Add Codice Fiscale field to invoice reports (PDF and Portal) -->
+        <template id="report_invoice_document_codice_fiscale" inherit_id="account.report_invoice_document">
+            <!-- Add Codice Fiscale after VAT for address not same as shipping -->
+            <xpath expr="//span[@t-field='o.partner_id.vat']" position="after">
+                <br t-if="o.partner_id.l10n_it_codice_fiscale"/>
+                <span t-if="o.partner_id.l10n_it_codice_fiscale">
+                    <strong>Codice Fiscale:</strong> <span t-field="o.partner_id.l10n_it_codice_fiscale"/>
+                </span>
+            </xpath>
+            
+            <!-- Change Invoice Date format to dd/mm/yyyy -->
+            <xpath expr="//span[@t-field='o.invoice_date']" position="attributes">
+                <attribute name="t-options">{"widget": "date", "format": "dd/MM/yyyy"}</attribute>
+            </xpath>
+            
+            <!-- Change Due Date format to dd/mm/yyyy -->
+            <xpath expr="//span[@t-field='o.invoice_date_due']" position="attributes">
+                <attribute name="t-options">{"widget": "date", "format": "dd/MM/yyyy"}</attribute>
+            </xpath>
+            
+            <!-- Change Delivery Date format to dd/mm/yyyy -->
+            <xpath expr="//span[@t-field='o.delivery_date']" position="attributes">
+                <attribute name="t-options">{"widget": "date", "format": "dd/MM/yyyy"}</attribute>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>
+

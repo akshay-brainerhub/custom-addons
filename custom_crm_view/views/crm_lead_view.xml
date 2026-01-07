@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_case_leads_filter_inherit_custom" model="ir.ui.view">
+        <field name="name">crm.lead.search.inherit.custom</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_studio_ingressi" string="Ingressi"/>
+                <field name="x_studio_tipo_di_lavoro" string="Intervento"/>
+                <field name="x_studio_seguito" string="Seguito"/>
+                <field name="x_studio_arch" string="Arch."/>
+                <field name="x_studio_tipo_immobile" string="Tipo Intervento"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_case_opportunities_filter_inherit_custom" model="ir.ui.view">
+        <field name="name">crm.lead.search.opportunity.inherit.custom</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_studio_ingressi" string="Ingressi"/>
+                <field name="x_studio_tipo_di_lavoro" string="Intervento"/>
+                <field name="x_studio_seguito" string="Seguito"/>
+                <field name="x_studio_arch" string="Arch."/>
+                <field name="x_studio_tipo_immobile" string="Tipo Intervento"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_crm_case_leads_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">crm.lead.tree.lead.inherit.custom</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_studio_ingressi" string="Ingressi" optional="show"/>
+                <field name="x_studio_tipo_di_lavoro" string="Intervento" optional="show"/>
+                <field name="x_studio_seguito" string="Seguito" optional="show"/>
+                <field name="x_studio_arch" string="Arch." optional="show"/>
+                <field name="x_studio_tipo_immobile" string="Tipo Intervento" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_case_opportunities_tree_inherit_custom" model="ir.ui.view">
+        <field name="name">crm.lead.tree.opportunity.inherit.custom</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_studio_ingressi" string="Ingressi" optional="show"/>
+                <field name="x_studio_tipo_di_lavoro" string="Intervento" optional="show"/>
+                <field name="x_studio_seguito" string="Seguito" optional="show"/>
+                <field name="x_studio_arch" string="Arch." optional="show"/>
+                <field name="x_studio_tipo_immobile" string="Tipo Intervento" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Template for identical tree views -->
+    <record id="view_x_ciampalini_tree" model="ir.ui.view">
+        <field name="name">x.ciampalini.tree</field>
+        <field name="model">x_ciampalini</field>
+        <field name="arch" type="xml">
+            <tree string="Ciampalini"
+                create="false"
+                decoration-danger="x_studio_hidden_sorting_priority == 1"
+                decoration-warning="x_studio_hidden_sorting_priority == 2"
+                default_order="x_studio_hidden_sorting_priority asc"
+                delete="false"
+                edit="false"
+                multi_edit="true">
+                <field optional="show" name="x_studio_hidden_giacenzavalue_for_sorting" readonly="True" column_invisible="True" invisible="False"/>
+                <field optional="show" name="x_studio_hidden_sorting_priority" readonly="True" column_invisible="True" invisible="False"/>
+                <field optional="show" name="x_studio_id" readonly="True"/>
+                <field optional="show" name="x_studio_descrizione" readonly="True"/>
+                <field optional="show" name="x_studio_giacenza" readonly="True"/>
+                <field optional="show" name="x_studio_umi" readonly="True"/>
+                <field optional="show" name="x_studio_pre" readonly="True"/>
+                <field optional="show" name="x_studio_disponibilita" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_sottoscorta" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_magazzino" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_ubicazione" readonly="True"/>
+                <field optional="show" name="x_studio_valoresingolo" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_valoretotale" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_additionalinfo" readonly="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_x_modula_tree" model="ir.ui.view">
+        <field name="name">x.modula.tree</field>
+        <field name="model">x_modula</field>
+        <field name="arch" type="xml">
+            <tree string="Modula"
+                create="false"
+                decoration-danger="x_studio_hidden_sorting_priority == 1"
+                decoration-warning="x_studio_hidden_sorting_priority == 2"
+                default_order="x_studio_hidden_sorting_priority asc"
+                delete="false"
+                edit="false"
+                multi_edit="true">
+                <field optional="show" name="x_studio_hidden_giacenzavalue_for_sorting" readonly="True" column_invisible="True" invisible="False"/>
+                <field optional="show" name="x_studio_hidden_sorting_priority" readonly="True" column_invisible="True" invisible="False"/>
+                <field optional="show" name="x_studio_id" readonly="True"/>
+                <field optional="show" name="x_studio_descrizione" readonly="True"/>
+                <field optional="show" name="x_studio_giacenza" readonly="True"/>
+                <field optional="show" name="x_studio_umi" readonly="True"/>
+                <field optional="show" name="x_studio_pre" readonly="True"/>
+                <field optional="show" name="x_studio_disponibilita" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_sottoscorta" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_magazzino" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_ubicazione" readonly="True"/>
+                <field optional="show" name="x_studio_valoresingolo" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_valoretotale" readonly="True" class="text-center"/>
+                <field optional="show" name="x_studio_additionalinfo" readonly="True"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEWS -->
+    <record id="view_x_ciampalini_form" model="ir.ui.view">
+        <field name="name">x.ciampalini.form</field>
+        <field name="model">x_ciampalini</field>
+        <field name="arch" type="xml">
+            <form string="Ciampalini Record">
+                <header>
+                    <field name="x_studio_sub1_stato" widget="badge" decoration-success="x_studio_sub1_stato == 'Disponible'" decoration-info="x_studio_sub1_stato == 'In Arrivo'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="x_studio_id" string="ID"/>
+                        <h1><field name="x_studio_id"/></h1>
+                    </div>
+                    <group>
+                        <group name="info_main">
+                            <field name="x_studio_descrizione"/>
+                            <field name="x_studio_misure"/>
+                            <field name="x_studio_magazzino"/>
+                        </group>
+                        <group name="stock_values">
+                            <field name="x_studio_giacenza"/>
+                            <field name="x_studio_umi"/>
+                            <field name="x_studio_euro_singolo"/>
+                            <field name="x_studio_euro_tot"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details">
+                            <group>
+                                <field name="x_studio_udc"/>
+                                <field name="x_studio_scomparto"/>
+                                <field name="x_studio_disponibilita"/>
+                                <field name="x_studio_sottoscorta"/>
+                            </group>
+                        </page>
+                        <page string="Additional Info">
+                            <field name="x_studio_info"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_x_modula_form" model="ir.ui.view">
+        <field name="name">x.modula.form</field>
+        <field name="model">x_modula</field>
+        <field name="arch" type="xml">
+            <form string="Modula Record">
+                <header>
+                    <field name="x_studio_sub1_stato" widget="badge" decoration-success="x_studio_sub1_stato == 'Disponible'" decoration-info="x_studio_sub1_stato == 'In Arrivo'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="x_studio_id" string="ID"/>
+                        <h1><field name="x_studio_id"/></h1>
+                    </div>
+                    <group>
+                        <group name="info_main">
+                            <field name="x_studio_descrizione"/>
+                            <field name="x_studio_misure"/>
+                            <field name="x_studio_magazzino"/>
+                        </group>
+                        <group name="stock_values">
+                            <field name="x_studio_giacenza"/>
+                            <field name="x_studio_umi"/>
+                            <field name="x_studio_euro_singolo"/>
+                            <field name="x_studio_euro_tot"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details">
+                            <group>
+                                <field name="x_studio_udc"/>
+                                <field name="x_studio_scomparto"/>
+                                <field name="x_studio_disponibilita"/>
+                                <field name="x_studio_sottoscorta"/>
+                            </group>
+                        </page>
+                        <page string="Additional Info">
+                            <field name="x_studio_info"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTIONS -->
+    <record id="action_x_ciampalini" model="ir.actions.act_window">
+        <field name="name">Ciampalini</field>
+        <field name="res_model">x_ciampalini</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_x_modula" model="ir.actions.act_window">
+        <field name="name">Modula</field>
+        <field name="res_model">x_modula</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- TOP MENUS -->
+    <!-- TOP MENUS -->
+    <!-- <menuitem id="menu_warehouse_root" name="Warehouse" sequence="5"/>
+    <menuitem id="menu_magazzino" name="Magazzino" parent="menu_warehouse_root" sequence="10"/>
+    <menuitem id="menu_panoramica" name="Panoramica" parent="menu_warehouse_root" sequence="20"/>
+    <menuitem id="menu_operazioni" name="Operazioni" parent="menu_warehouse_root" sequence="30"/>
+    <menuitem id="menu_prodotti" name="Prodotti" parent="menu_warehouse_root" sequence="40"/>
+    <menuitem id="menu_rendiconto" name="Rendiconto" parent="menu_warehouse_root" sequence="50"/>
+    <menuitem id="menu_configurazione" name="Configurazione" parent="menu_warehouse_root" sequence="60"/> -->
+    
+    <!-- Move Modula and Ciampalini to Inventory App -->
+    <menuitem id="menu_modula_top" name="Modula" parent="stock.menu_stock_root" action="action_x_modula" sequence="110"/>
+    <menuitem id="menu_ciampalini_top" name="Ciampalini" parent="stock.menu_stock_root" action="action_x_ciampalini" sequence="120"/>
+</odoo>

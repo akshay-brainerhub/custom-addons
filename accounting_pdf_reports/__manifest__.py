@@ -1,0 +1,53 @@
+# -*- coding: utf-8 -*-
+
+{
+    'name': 'Odoo 17 Accounting Financial Reports',
+    'version': '17.0.1.3',
+    'category': 'Invoicing Management',
+    'description': 'Accounting Reports For Odoo 17, Accounting Financial Reports, '
+                   'Odoo 17 Financial Reports',
+    'summary': 'Accounting Reports For Odoo 17',
+    'sequence': '1',
+    'author': 'Odoo Mates, Odoo SA',
+    'license': 'LGPL-3',
+    'company': 'Odoo Mates',
+    'maintainer': 'Odoo Mates',
+    'support': 'odoomates@gmail.com',
+    'website': 'https://www.youtube.com/watch?v=yA4NLwOLZms',
+    'depends': ['account'],
+    'live_test_url': 'https://www.youtube.com/watch?v=yA4NLwOLZms',
+    'data': [
+        'security/ir.model.access.csv',
+        'data/account_account_type.xml',
+        'views/menu.xml',
+        'views/ledger_menu.xml',
+        'views/financial_report.xml',
+        'views/settings.xml',
+        'views/portal_invoice_enhanced.xml',  # Enhanced portal view with all PDF fields
+        'views/portal_invoice_full_layout.xml',  # Full PDF layout with company header
+        'views/invoice_footer.xml',  # Custom footer with company contact information
+        'views/invoice_report_template.xml',  # Codice Fiscale field for invoices
+        'wizard/account_report_common_view.xml',
+        'wizard/partner_ledger.xml',
+        'wizard/general_ledger.xml',
+        'wizard/trial_balance.xml',
+        'wizard/balance_sheet.xml',
+        'wizard/profit_and_loss.xml',
+        'wizard/tax_report.xml',
+        'wizard/aged_partner.xml',
+        'wizard/journal_audit.xml',
+        'report/report.xml',
+        'report/report_partner_ledger.xml',
+        'report/report_general_ledger.xml',
+        'report/report_trial_balance.xml',
+        'report/report_financial.xml',
+        'report/report_tax.xml',
+        'report/report_aged_partner.xml',
+        'report/report_journal_audit.xml',
+        'report/report_journal_entries.xml',
+    ],
+    'pre_init_hook': '_pre_init_clean_m2m_models',
+    'images': ['static/description/banner.gif'],
+}
+
+# todo nys settings page

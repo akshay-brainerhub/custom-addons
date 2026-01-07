@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_quotation_tree_custom_fields" model="ir.ui.view">
+        <field name="name">sale.order.tree.custom.fields</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="x_studio_imax_api" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='amount_total']" position="before">
+                <field name="x_studio_costo_ok" optional="show" widget="boolean_toggle"/>
+                <field name="total_cost_of_lines" optional="show" string="Costo totale"/>
+                <field name="total_recharge" optional="show" string="Ricarico totale %"/>
+                <field name="subscription_state" optional="hide" string="Subscription Status"/>
+                <field name="recurring_total" optional="hide" string="Total Recurring"/>
+                <field name="plan_id" optional="hide" string="Recurring Plan"/>
+                <field name="recurring_monthly" optional="hide" string="Monthly Recurring"/>
+                <field name="amount_to_invoice" optional="hide" string="Amount to invoice"/>
+                <field name="warehouse_id" optional="hide" string="Warehouse"/>
+                <field name="x_studio_pagato_ok" optional="show" widget="boolean_toggle" string="PAGATO OK"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Also apply to the Orders tree view (Sales Orders) -->
+    <record id="view_order_tree_custom_fields" model="ir.ui.view">
+        <field name="name">sale.order.tree.custom.fields.orders</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="x_studio_imax_api" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='amount_total']" position="before">
+                <field name="x_studio_costo_ok" optional="show" widget="boolean_toggle"/>
+                <field name="total_cost_of_lines" optional="show" string="Costo totale"/>
+                <field name="total_recharge" optional="show" string="Ricarico totale %"/>
+                <field name="subscription_state" optional="hide" string="Subscription Status"/>
+                <field name="recurring_total" optional="hide" string="Total Recurring"/>
+                <field name="plan_id" optional="hide" string="Recurring Plan"/>
+                <field name="recurring_monthly" optional="hide" string="Monthly Recurring"/>
+                <field name="amount_to_invoice" optional="hide" string="Amount to invoice"/>
+                <field name="warehouse_id" optional="hide" string="Warehouse"/>
+                <field name="x_studio_pagato_ok" optional="show" widget="boolean_toggle" string="PAGATO OK"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_form_custom_fields" model="ir.ui.view">
+        <field name="name">sale.order.form.custom.fields</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Notes" name="studio_notes">
+                    <field name="x_studio_notes"/>
+                </page>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/tree/field[@name='price_unit']" position="before">
+                <field name="x_studio_costo" optional="show"/>
+                <field name="x_studio_imax" optional="show" string="Imax"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

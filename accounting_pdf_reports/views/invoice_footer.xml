@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Add custom footer to invoice PDFs with company contact information -->
+        <template id="invoice_footer_with_contact_info" inherit_id="account.report_invoice_document">
+            
+            <!-- Add footer at the end of the document -->
+            <xpath expr="//div[@class='mt-5 clearfix']" position="after">
+                <!-- Add extra spacing div to push footer down -->
+                <div style="min-height: 80px; page-break-inside: avoid;"/>
+                
+                <div class="footer o_background_footer avoid-page-break-inside" style="border-top: 1px solid #dee2e6; padding-top: 10px; font-size: 0.7em; clear: both; page-break-inside: avoid; margin-top: auto; line-height: 1.5;">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <!-- Contact information line - all centered -->
+                            <!-- Contact information line - REMOVED as per request -->
+                            <br/>
+                            <!-- Business hours (if set in company report_footer field) -->
+                            <span t-if="o.company_id.report_footer" t-field="o.company_id.report_footer"/>
+                        </div>
+                    </div>
+                    <!-- Page numbers -->
+                    <div class="row" style="margin-top: 5px;">
+                        <div class="col-12 text-center">
+                            Pagina: <span class="page"/> di <span class="topage"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            
+        </template>
+    </data>
+</odoo>

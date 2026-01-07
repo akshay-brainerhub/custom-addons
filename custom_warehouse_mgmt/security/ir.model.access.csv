@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_x_ciampalini,x_ciampalini,model_x_ciampalini,base.group_user,1,1,1,1
+access_x_modula,x_modula,model_x_modula,base.group_user,1,1,1,1
+access_x_location,x_location,model_x_location,base.group_user,1,1,1,1

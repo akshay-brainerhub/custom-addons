@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Override external_layout_standard to ensure header/footer display in HTML mode (portal) -->
+        <template id="external_layout_standard_portal_fix" inherit_id="web.external_layout_standard" priority="99">
+            
+            <!--  Note: The company logo/header is already in the header div, but the footer page numbers are hidden in HTML mode.
+                  While page numbers don't make sense in HTML, the company  footer information should still show.
+                  The external_layout templates already render the company header/logo, so they should be visible now. -->
+            
+        </template>
+        
+    </data>
+</odoo>
